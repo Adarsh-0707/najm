@@ -1,25 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import { useRef } from "react";
 
-function App() {
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
+import Home from "./sections/Home";
+import About from "./sections/About";
+import Services from "./sections/Services";
+import Portfolio from "./sections/Portfolio";
+import Testimonials from "./sections/Testimonials";
+import Contact from "./sections/Contact";
+
+export default function App() {
+  const containerRef = useRef(null);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div ref={containerRef} className="min-h-screen bg-white text-slate-900">
+      <Navbar containerRef={containerRef} />
+      <main>
+        <Home containerRef={containerRef} />
+        <About containerRef={containerRef} />
+        <Services containerRef={containerRef} />
+        <Portfolio containerRef={containerRef} />
+        <Testimonials containerRef={containerRef} />
+        <Contact containerRef={containerRef} />
+      </main>
+      <Footer containerRef={containerRef} />
     </div>
   );
 }
-
-export default App;
